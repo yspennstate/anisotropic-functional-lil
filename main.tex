@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\AC}{\operatorname{AC}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\DeclareMathOperator{\Clust}{Clust}
+
+\title[Functional LIL for unequal anisotropic diffusivities]{A functional iterated-logarithm law for unequal anisotropic diffusivities}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60F17, 60G50, 60J65}
+\keywords{anisotropic random walk, Strassen functional law, iterated logarithm, clock relaxation, endpoint cluster set}
+
+\begin{document}
+
+\begin{abstract}
+We identify the exact uniform almost-sure cluster set of the diffusively rescaled trajectories $Z_n(t) = C(nt) / \sqrt{2 n \log\log n}$ ($0 \le t \le 1$) of a planar anisotropic random walk under the unequal one-sided averaging assumptions of Question~13 in Cs\'aki and F\"oldes (2024): $n^{-1} \sum_{j = 1}^n p_{\pm j}^{-1} = 2\gamma_\pm + o(n^{-\eta})$ with $\eta > 1/2$ and $\gamma_+ \ne \gamma_-$. Writing $G = \max(\gamma_+, \gamma_-) > 1$ and $a(q) = 1 - q^{-1}$, the cluster set is the unit ball of a relaxed quadratic energy functional whose coefficients on $\{y > 0\}$ and $\{y < 0\}$ are the inverses of the local variances, while on the interface $\{y = 0\}$ the horizontal coefficient relaxes to $1 / a(G)$, including the degenerate case $\min(\gamma_+, \gamma_-) = 1$. Combining the corrected strong Brownian approximation and Strassen's vector functional law with deterministic clock-factorization, lower-semicontinuity, and Fubini zero-set perturbation arguments, we prove both inclusions for arbitrary measurable vertical zero sets. We also derive the exact closed-form endpoint cluster set and rule out three natural naive descriptions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+From $(x, j) \in \mathbb{Z}^2$, the planar anisotropic walk $C_k = (X_k, Y_k)$ started at $(0, 0)$ moves to $(x, j \pm 1)$ with probability $p_j \in (0, 1/2]$ each and to $(x \pm 1, j)$ with probability $1/2 - p_j$ each. Assume unequal one-sided reciprocal averages with rate $\eta > 1/2$:
+\begin{equation}\label{eq:avg}
+\frac{1}{n} \sum_{j = 1}^n p_{\pm j}^{-1} = 2\gamma_\pm + o(n^{-\eta}), \qquad \eta > \tfrac{1}{2}, \qquad 1 \le \gamma_\pm < \infty, \qquad \gamma_+ \ne \gamma_-.
+\end{equation}
+Set $G = \max(\gamma_+, \gamma_-) > 1$, $m = \min(\gamma_+, \gamma_-) \ge 1$, and $a(q) = 1 - q^{-1} \in [0, 1)$. Letting $C(u)$ denote the linear interpolation of $C_k$ between integer times, define the Strassen-rescaled paths in $C([0, 1], \R^2)$ (equipped with the uniform norm) by
+\[
+b_n = \sqrt{2 n \log\log n}, \qquad Z_n(t) = \frac{C(n t)}{b_n} \qquad (0 \le t \le 1,\; n \ge 3).
+\]
+
+When $\gamma_+ = \gamma_- = \gamma > 1$, Cs\'aki, Cs\"org\H{o}, F\"oldes, and R\'ev\'esz~\cite{equal} (recalled in~\cite[Theorem~17]{survey}) proved that the cluster set is the constant-metric Strassen ball $\int_0^1 (\gamma \dot x^2 / (\gamma - 1) + \gamma \dot y^2)\,\mathrm{d}t \le 1$, and~\cite[Question~13]{survey} asks for the unequal-parameter extension (see also~\cite{columns} for common-density columns). Using the corrected joint strong approximation of~\cite[Theorem~1.1]{coupling} and~\cite{correction}, scalar one-coordinate constants $\limsup X_n / b_n = \sqrt{a(G)}$ and $\limsup (\pm Y_n) / b_n = \gamma_\pm^{-1/2}$ were obtained in~\cite[Corollary~A]{coupling} (see also~\cite{combtype}). Here we determine the full functional cluster set and its exact endpoint projection.
+
+To include the degenerate boundary $m = 1$ (where $a(m) = 0$), define the extended quadratic perspective
+\[
+Q(u, d) = \begin{cases}
+u^2 / d, & d > 0, \\
+0, & d = 0 \text{ and } u = 0, \\
++\infty, & d = 0 \text{ and } u \ne 0.
+\end{cases}
+\]
+For an absolutely continuous path $z = (x, y) \in \AC([0, 1], \R^2)$ with $x(0) = y(0) = 0$, set
+\begin{align}\label{eq:energy}
+\I(x, y) &= \int_{\{y > 0\}} \bigl(Q(\dot x, a(\gamma_+)) + \gamma_+ \dot y^2\bigr)\,\mathrm{d}t
++ \int_{\{y < 0\}} \bigl(Q(\dot x, a(\gamma_-)) + \gamma_- \dot y^2\bigr)\,\mathrm{d}t
++ \int_{\{y = 0\}} \frac{\dot x^2}{a(G)}\,\mathrm{d}t
+\end{align}
+(note that $\dot y = 0$ almost everywhere on $\{y = 0\}$), and put $\I(x, y) = +\infty$ otherwise.
+
+\begin{theorem}[Unequal-parameter functional LIL]\label{thm:main}
+Under~\eqref{eq:avg}, almost surely $(Z_n)_{n \ge 3}$ is relatively compact in $C([0, 1], \R^2)$ and its uniform cluster set is
+\begin{equation}\label{eq:cluster}
+\Clust(Z_n) = \K_{\gamma_+, \gamma_-} := \bigl\{(x, y) \in \AC([0, 1], \R^2) : x(0) = y(0) = 0,\; \I(x, y) \le 1\bigr\}.
+\end{equation}
+In particular, if $\gamma_s = 1$ for some $s \in \{+, -\}$, finite-energy paths have $\dot x = 0$ almost everywhere on $\{\sgn(y) = s\}$, while horizontal motion on the axis $\{y = 0\}$ remains permitted with cost $\dot x^2 / a(G)$.
+\end{theorem}
+
+The key subtlety behind~\eqref{eq:energy} is that the occupation clock $A(s) = \int_0^s (\gamma_+ \mathbf{1}_{\{W_2 \ge 0\}} + \gamma_- \mathbf{1}_{\{W_2 < 0\}})\,\mathrm{d}u$ is discontinuous at limiting paths whose vertical coordinate stays on $\{y = 0\}$ over a set of positive Lebesgue measure. While spending time near the axis, an approximating path can linger infinitesimally on the faster horizontal half-plane (parameter $G$), achieving maximal horizontal diffusivity $a(G)$ at vanishing vertical cost. Consequently, the cluster set is not the naive unrelaxed functional nor the union of two half-ellipses at the endpoint: reaching a target in the slower half-plane is often strictly cheaper by gliding along the axis $\{y = 0\}$ before descending (Proposition~\ref{prop:endpoint}).
+
+Table~\ref{tab:notation} summarizes our notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (all path norms are uniform unless $L^p$ is written).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$C_k = (X_k, Y_k), Z_n(t)$ & Anisotropic walk and Strassen-normalized path $C(nt) / \sqrt{2n\log\log n}$ \\
+$\gamma_\pm, G, m, a(q)$ & One-sided means, $G = \max(\gamma_+, \gamma_-) > 1$, $m = \min(\gamma_+, \gamma_-) \ge 1$, $a(q) = 1 - q^{-1}$ \\
+$Q(u, d), \I, \K_{\gamma_+, \gamma_-}$ & Quadratic perspective, relaxed path energy~\eqref{eq:energy}, unit energy ball~\eqref{eq:cluster} \\
+$W_1, W_2, D(t)$ & Independent standard Brownian motions and time-changed process $(W_1(H(t)), W_2(V(t)))$ \\
+$A(s), V(t), H(t)$ & Forward occupation clock, inverse $V = A^{-1}$, complementary clock $H(t) = t - V(t)$ \\
+$F_n = (f_n, g_n), \mathcal{S}_2$ & Rescaled Brownian controls and joint unit Strassen ball $\int_0^1 (\dot f^2 + \dot g^2)\,\mathrm{d}s \le 1$ \\
+$B_n, v_n, h_n$ & Rescaled forward clock $A(ns)/n$, $v_n(t) = V(nt)/n$, $h_n(t) = t - v_n(t)$ \\
+$A_0, B_0, d(u, w)$ & $a(G)$, $a(m)$ after reflecting so $\gamma_+ = G > m = \gamma_-$, exact endpoint distance~\eqref{eq:distance} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Probabilistic inputs and deterministic clock lemmas}\label{sec:clocks}
+
+Set $\eta_0 = \min(\eta, 1) \in (1/2, 1]$. Note that~\eqref{eq:avg} implies $p_{\pm n}^{-1} = O(1 + n^{1 - \eta_0})$ without assuming $\inf_j p_j > 0$. By the corrected joint strong approximation of Cs\'aki and F\"oldes~\cite[Theorem~1.1]{coupling} and~\cite{correction}, there exist independent standard Brownian motions $W_1, W_2$ such that for every $\varepsilon > 0$,
+\begin{equation}\label{eq:strong}
+|X_k - W_1(k - V(k))| + |Y_k - W_2(V(k))| = O\bigl(k^{5/8 - \eta_0 / 4 + \varepsilon}\bigr) \qquad \text{a.s.},
+\end{equation}
+where $A(s) = \int_0^s (\gamma_+ \mathbf{1}_{\{W_2(u) \ge 0\}} + \gamma_- \mathbf{1}_{\{W_2(u) < 0\}})\,\mathrm{d}u$, $V = A^{-1}$, and $H(t) = t - V(t)$. By Strassen's vector functional LIL~\cite[Theorem~1]{strassen}, almost surely the rescaled controls $F_n(s) = (f_n(s), g_n(s)) = (W_1(ns), W_2(ns)) / b_n$ are relatively compact in $C([0, 1], \R^2)$ with cluster set
+\[
+\mathcal{S}_2 = \left\{(f, g) \in \AC([0, 1], \R^2) : f(0) = g(0) = 0,\; \int_0^1 (\dot f^2 + \dot g^2)\,\mathrm{d}s \le 1\right\}.
+\]
+Choosing $0 < \varepsilon < (\eta_0 - 1/2) / 4$ makes the exponent in~\eqref{eq:strong} strictly below $1/2$. Because $1/G \le V'(t) \le 1/m \le 1$ and $0 \le H'(t) \le a(G)$ almost everywhere, relative compactness of $F_n$ shows that $D(t) = (W_1(H(t)), W_2(V(t)))$ satisfies $\sup_{0 \le t \le 1} |Z_n(t) - D(nt) / b_n| \to 0$ almost surely. Thus it suffices to prove Theorem~\ref{thm:main} for $D(nt) / b_n$.
+
+\begin{lemma}[Factorization through a nondecreasing clock]\label{lem:factor}
+Let $c : [0, 1] \to [0, L]$ be nondecreasing, Lipschitz, and onto with $c(0) = 0$ (allowing $L = 0$). If $f \in \AC[0, L]$ has $f' \in L^2[0, L]$, then $u = f \circ c \in \AC[0, 1]$, $u' = 0$ almost everywhere on $\{c' = 0\}$, and
+\begin{equation}\label{eq:change}
+\int_0^1 Q(u'(t), c'(t))\,\mathrm{d}t = \int_0^L f'(s)^2\,\mathrm{d}s.
+\end{equation}
+Conversely, if $u \in \AC[0, 1]$ has finite left-hand side in~\eqref{eq:change}, there exists $f \in \AC[0, L]$ with $u = f \circ c$ and~\eqref{eq:change}.
+\end{lemma}
+
+\begin{proof}
+Because $c$ is monotone Lipschitz, $u = f \circ c$ is absolutely continuous and satisfies $u' = (f' \circ c) c'$ almost everywhere, so the monotone change-of-variables formula yields $\int_{\{c' > 0\}} f'(c(t))^2 c'(t)\,\mathrm{d}t = \int_0^L f'(s)^2\,\mathrm{d}s$. Conversely, putting $E = \int_0^1 Q(u', c')\,\mathrm{d}t < \infty$, Cauchy--Schwarz yields for $r < t$
+\[
+|u(t) - u(r)| \le \left(\int_r^t Q(u', c')\,\mathrm{d}s\right)^{\!1/2} \bigl(c(t) - c(r)\bigr)^{1/2}.
+\]
+Hence $u$ is constant on fibers of $c$, defining a continuous function $f$ on $[0, L]$ by $f(c(t)) = u(t)$. Applying Cauchy--Schwarz across any finite disjoint family $[\alpha_i, \beta_i] \subseteq [0, L]$ proves $f \in \AC[0, L]$ and $\sum_i (f(\beta_i) - f(\alpha_i))^2 / (\beta_i - \alpha_i) \le E$. Passing to refined partitions and applying Fatou's lemma gives $\int_0^L f'^2 \le E$, and the forward direction yields equality in~\eqref{eq:change}.
+\end{proof}
+
+\begin{lemma}[Clock inverse continuity up to used time]\label{lem:clockcontinuity}
+Write $\Gamma(r) = \gamma_+$ for $r \ge 0$ and $\Gamma(r) = \gamma_-$ for $r < 0$. Suppose $g_j \to g$ uniformly on $[0, 1]$, put $B_j(s) = \int_0^s \Gamma(g_j(u))\,\mathrm{d}u$, and assume there exists $s_* \in [0, 1]$ such that $B(s) = \int_0^s \Gamma(g(u))\,\mathrm{d}u$ satisfies $B(s_*) = 1$ and $|\{u \in [0, s_*] : g(u) = 0\}| = 0$. Then $B_j^{-1} \to B^{-1}$ uniformly on $[0, 1]$.
+\end{lemma}
+
+\begin{proof}
+Since $\Gamma(g_j) \to \Gamma(g)$ almost everywhere on $[0, s_*]$ and is bounded by $G$, dominated convergence gives $\delta_j = \sup_{s \le s_*} |B_j(s) - B(s)| \to 0$. Each $B_j$ has slope at least $m \ge 1$ and satisfies $B_j(1) \ge 1$, so $B_j^{-1}$ is $1/m$-Lipschitz on $[0, 1]$. Therefore, for every $t \in [0, 1]$ (including $t = 1$), $|B_j^{-1}(t) - B^{-1}(t)| = |B_j^{-1}(t) - B_j^{-1}(B_j(B^{-1}(t)))| \le \delta_j / m \to 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Work on the single probability-one event where both~\eqref{eq:strong} and Strassen's theorem for $F_n$ hold. Put $v_n(t) = V(nt)/n$, $h_n(t) = t - v_n(t)$, and $B_n(s) = A(ns)/n = \int_0^s \Gamma(g_n(u))\,\mathrm{d}u$, so $v_n = B_n^{-1}$ on $[0, 1]$ and
+\begin{equation}\label{eq:composition}
+\frac{D(nt)}{b_n} = \bigl(f_n(h_n(t)),\; g_n(v_n(t))\bigr).
+\end{equation}
+
+\subsection*{Upper inclusion and relative compactness}
+From any subsequence of $n$, extract a further subsequence along which $(f_n, g_n) \to (f, g) \in \mathcal{S}_2$, $v_n \to v$, and $h_n \to h = t - v$ uniformly on $[0, 1]$ (using uniform $1$-Lipschitzness of $v_n, h_n$). Then $D(nt) / b_n$ converges uniformly to $(x, y) = (f \circ h, g \circ v)$, proving relative compactness. Because $v_n$ and $h_n$ satisfy the uniform slope bounds $1/G \le v_n' \le 1/m$ and $0 \le h_n' \le a(G)$, their uniform limits satisfy $1/G \le v' \le 1/m$ and $0 \le h' \le a(G)$ almost everywhere. On any compact interval inside $\{y > 0\}$, uniform convergence ensures $g_n(v_n(t)) > 0$ eventually, so $v_n' = 1 / \gamma_+$ there and hence $v' = 1 / \gamma_+$; exhausting $\{y > 0\}$ gives $v' = 1 / \gamma_+$ almost everywhere on $\{y > 0\}$, and likewise $v' = 1 / \gamma_-$ on $\{y < 0\}$. By Lemma~\ref{lem:factor},
+\[
+\int_0^1 \bigl(Q(\dot x, h') + Q(\dot y, v')\bigr)\,\mathrm{d}t
+= \int_0^{h(1)} f'(s)^2\,\mathrm{d}s + \int_0^{v(1)} g'(s)^2\,\mathrm{d}s
+\le \int_0^1 (f'^2 + g'^2)\,\mathrm{d}s \le 1.
+\]
+On $\{y \ne 0\}$, the integrand matches~\eqref{eq:energy}; on $\{y = 0\}$, $\dot y = 0$ almost everywhere and $h' \le a(G)$ give $Q(\dot x, h') \ge \dot x^2 / a(G)$. Thus $\I(x, y) \le 1$, proving $\Clust(Z_n) \subseteq \K_{\gamma_+, \gamma_-}$.
+
+\subsection*{Lower inclusion: null zero sets and Fubini recovery}
+First suppose $(x, y) \in \K_{\gamma_+, \gamma_-}$ has $|\{t \in [0, 1] : y(t) = 0\}| = 0$. Define $v(t) = \int_0^t \Gamma(y(r))^{-1}\,\mathrm{d}r$ and $h(t) = t - v(t)$. By Lemma~\ref{lem:factor}, there exist $f \in \AC[0, h(1)]$ and $g \in \AC[0, v(1)]$ with $x = f \circ h$, $y = g \circ v$, and $\int_0^{h(1)} f'^2 + \int_0^{v(1)} g'^2 = \I(x, y) \le 1$. Extending $f, g$ constantly to $[0, 1]$ places $(f, g) \in \mathcal{S}_2$. Putting $s_* = v(1)$, bi-Lipschitzness of $v$ ensures $|\{s \in [0, s_*] : g(s) = 0\}| = 0$, and substitution gives $\int_0^{v(t)} \Gamma(g(s))\,\mathrm{d}s = t$ for all $t \in [0, 1]$. Choosing a Strassen subsequence with $(f_n, g_n) \to (f, g)$, Lemma~\ref{lem:clockcontinuity} gives $v_n \to v$, so~\eqref{eq:composition} converges uniformly to $(x, y)$.
+
+Now let $(x, y) \in \K_{\gamma_+, \gamma_-}$ have an arbitrary measurable zero set $\{y = 0\}$. Let $\sigma \in \{1, -1\}$ denote the sign of the side with parameter $G$, and put $y_e(t) = y(t) + \sigma e t$ for $e > 0$. For each $t > 0$, at most one $e > 0$ gives $y_e(t) = 0$, so Fubini's theorem implies $|\{t \in [0, 1] : y_e(t) = 0\}| = 0$ for almost every $e > 0$. Because adding $\sigma e t$ only shifts points toward the $G$-side (where $a(G) \ge a(m)$), the horizontal integrand of $\I(x, y_e)$ never exceeds that of $\I(x, y)$ (and never introduces an infinite term when $m = 1$) while converging almost everywhere to it. For the vertical term, $\dot y_e = \dot y + \sigma e$ is dominated by $2 G(\dot y^2 + 1)$ for $e \in (0, 1]$ and converges almost everywhere on $\{y \ne 0\}$ and $\{y = 0\}$ (where $\dot y = 0$). Dominated convergence yields $\I(x, y_e) \to \I(x, y)$ as $e \downarrow 0$. Selecting $e_j \downarrow 0$ with null zero sets and rescaling by $r_j = \min\{1, \I(x, y_{e_j})^{-1/2}\}$ (or $1$ if $\I = 0$) gives cluster points $(r_j x, r_j y_{e_j}) \in \Clust(Z_n)$ converging uniformly to $(x, y)$. Since cluster sets are closed, $(x, y) \in \Clust(Z_n)$, completing the proof of Theorem~\ref{thm:main}.
+
+\section{Exact endpoint cluster set, counterexamples, and computations}\label{sec:endpoint}
+
+Reflecting vertically if necessary, assume $\gamma_+ = G > m = \gamma_-$, and put $A_0 = a(G) > 0$ and $B_0 = a(m) \ge 0$.
+
+\begin{proposition}[Exact endpoint cluster set]\label{prop:endpoint}
+Almost surely, the cluster set of $(X_n, Y_n) / b_n$ is $\{(u, w) \in \R^2 : d(u, w) \le 1\}$, where
+\begin{equation}\label{eq:distance}
+d(u, w) = \begin{cases}
+\sqrt{u^2 / A_0 + G w^2}, & w \ge 0, \\
+\inf_{z \in \R}\!\left\{|z| / \sqrt{A_0} + \sqrt{Q(u - z, B_0) + m w^2}\right\}, & w < 0.
+\end{cases}
+\end{equation}
+For $m = 1$ and $w < 0$, $d(u, w) = |u| / \sqrt{A_0} + |w|$. For $m > 1$ and $w < 0$, writing $U = |u|$, $W = -w > 0$, and $R = B_0 \sqrt{m / (A_0 - B_0)}\, W$,
+\begin{equation}\label{eq:explicitdistance}
+d(u, w) = \begin{cases}
+\sqrt{U^2 / B_0 + m W^2}, & U \le R, \\
+U / \sqrt{A_0} + \sqrt{m(A_0 - B_0) / A_0}\, W, & U \ge R.
+\end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Writing $L$ for the integral of the square root of the energy density in~\eqref{eq:energy}, Cauchy--Schwarz gives $L^2 \le \I$. For any finite-energy path ending at $(u, w)$ with $w \ne 0$, let $\tau$ be its last zero time and $z = x(\tau)$. The length on $[0, \tau]$ is at least $|z| / \sqrt{A_0}$ (since every horizontal coefficient is at least $1 / A_0$), while the length on $[\tau, 1]$ is at least the constant-metric distance in the half-plane of $w$ from $(z, 0)$ to $(u, w)$. For $w > 0$, the triangle inequality yields $L \ge \sqrt{u^2 / A_0 + G w^2}$; for $w < 0$, taking the infimum over $z$ yields~\eqref{eq:distance}. Conversely, traversing $(0, 0) \to (z, 0)$ along $\{y = 0\}$ and then $(z, 0) \to (u, w)$ along a straight segment, allocating time proportionally to metric lengths, achieves $\I = L^2$. When $B_0 > 0$, differentiating $z / \sqrt{A_0} + \sqrt{(U - z)^2 / B_0 + m W^2}$ over $z \in [0, U]$ gives~\eqref{eq:explicitdistance}.
+\end{proof}
+
+Proposition~\ref{prop:endpoint} and~\eqref{eq:energy} immediately rule out three tempting naive descriptions:
+\begin{enumerate}
+\item Assigning the $\gamma_+$ cost on $\{y = 0\}$ fails when $\gamma_+ < \gamma_-$: for $(\gamma_+, \gamma_-) = (2, 4)$, the axis path $(4t/5, 0)$ has true energy $64/75 < 1$, whereas assigning $\gamma_+$ gives $32/25 > 1$; giving $\{y = 0\}$ zero cost would admit $(t, 0)$, whose true energy is $4/3 > 1$.
+\item The two scalar extrema cannot be combined simultaneously: $(\sqrt{a(G)}\, t, t / \sqrt{G})$ has energy $2 > 1$.
+\item The endpoint cluster set is strictly larger than the union of the two half-ellipses (Figure~\ref{fig:endpoints}): at $G = 4, m = 2$, $(u, w) = (3\sqrt{3}/8, -\sqrt{6}/8)$ satisfies $d(u, w) = 1$, while its lower half-ellipse energy is $2 u^2 + 2 w^2 = 33/32 > 1$.
+\end{enumerate}
+
+Two independent Python scripts archived in the public repository (\texttt{explore.py} and \texttt{audit.py}) audit the deterministic energy and metric formulas: \texttt{explore.py} checks $525$ exact rational physical-vs-control energy identities, $420$ reverse clock constructions with unused tails, all four counterexamples above, $20$ zero-set perturbation recoveries, and $480$ endpoint minimizations against~\eqref{eq:explicitdistance} (maximum discrepancy $1.3 \times 10^{-14}$); independently, \texttt{audit.py} runs $1{,}734$ shortest-path checks via Dijkstra's algorithm on $289$-vertex multi-crossing grids. Figures~\ref{fig:trajectories} and~\ref{fig:clocks} illustrate optimal axis-glide trajectories at $(\gamma_+, \gamma_-) = (4, 5/4)$ (comparing energy $64/75$ against $32/25$ for mistimed axis travel and $4/3$ for a direct segment) and near-axis clock relaxation across $2{,}048$ simulated walks of $8{,}192$ steps. Weakening the rate condition $\eta > 1/2$, proving convergence rates to $\K_{\gamma_+, \gamma_-}$, and treating the degenerate case $G = m = 1$ remain open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_endpoint_cluster_set_and_ellipses.pdf}
+\caption{Exact endpoint cluster sets from Proposition~\ref{prop:endpoint}, showing the flat tangent segments extending beyond the naive lower half-ellipse to $\pm \sqrt{A_0}$ and the exact $33/32$ witness at $G = 4, m = 2$ in panel~(c).}
+\label{fig:endpoints}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_optimal_axis_travel_trajectories.pdf}
+\caption{Exact lower-side trajectory comparison for $(\gamma_+, \gamma_-) = (4, 5/4)$: optimal axis-glide path (energy $64/75$), mistimed axis allocation ($32/25$), and direct lower-half-plane segment ($4/3$).}
+\label{fig:trajectories}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_energy_density_and_clock_relaxation.pdf}
+\caption{Interface clock relaxation. (a) Fixed physical-split energy density versus the relaxed minimum $G / (G - 1)$. (b) Centered finite-sample horizontal step fractions across $2{,}048$ walks of $8{,}192$ steps.}
+\label{fig:clocks}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the anisotropic random-walk functional LIL program and Question~13 of E.~Cs\'aki and A.~F\"oldes~\cite{survey,coupling,correction}. Earlier equal-parameter and comb-type results appear in~\cite{equal,combtype,columns}, and the underlying Brownian functional LIL is due to V.~Strassen~\cite{strassen}. While the joint strong approximation~\eqref{eq:strong}, the equal-parameter Strassen ball, and the scalar LIL constants are prior work, the unequal-parameter relaxed functional energy~\eqref{eq:energy}, the clock-factorization and inverse-continuity proofs (Lemmas~\ref{lem:factor}--\ref{lem:clockcontinuity}), the Fubini zero-set recovery proving Theorem~\ref{thm:main} for arbitrary measurable vertical zero sets (including $m = 1$), the exact closed-form endpoint cluster set (Proposition~\ref{prop:endpoint}), and the counterexamples in Section~\ref{sec:endpoint} are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/anisotropic-functional-lil}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{explore.py} and \texttt{audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{survey,coupling,strassen}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including $m = 1$, positive-measure vertical zero sets, terminal zeros $y(1) = 0$, and the exact $33/32$ non-ellipse witness), exact rational and graph-shortest-path Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as applying an unqualified continuous mapping theorem to occupation times, inverting flat clocks when $m = 1$, or treating the endpoint set as a union of two half-ellipses) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{survey,coupling} and~\cite{strassen}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic with floating-point optimization and Dijkstra grid checks (tolerance $10^{-12}$) across 525 exact physical-to-control energy identities, 420 reverse clock constructions, 480 endpoint minimizations, 1734 shortest-path grid checks ($N = 289$ vertices), and finite-sample clock illustrations ($2048$ walks of $n \le 8192$ steps), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, simulations, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{survey}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Some open questions about the anisotropic random walks},
+Entropy \textbf{26} (2024), 1082,
+\href{https://doi.org/10.3390/e26121082}{doi:10.3390/e26121082}.
+
+\bibitem{coupling}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Strong approximation of the anisotropic random walk revisited},
+J. Theor. Probab. \textbf{35} (2022), 2879--2895,
+\href{https://doi.org/10.1007/s10959-021-01142-0}{doi:10.1007/s10959-021-01142-0}.
+
+\bibitem{correction}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Correction to: Strong approximation of the anisotropic random walk revisited},
+J. Theor. Probab. \textbf{36} (2023), 1339,
+\href{https://doi.org/10.1007/s10959-022-01213-w}{doi:10.1007/s10959-022-01213-w}.
+
+\bibitem{combtype}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Random walks on comb-type subsets of $\mathbb{Z}^2$},
+J. Theor. Probab. \textbf{33} (2020), 2233--2257,
+\href{https://doi.org/10.1007/s10959-019-00938-5}{doi:10.1007/s10959-019-00938-5}.
+
+\bibitem{equal}
+E.~Cs\'aki, M.~Cs\"org\H{o}, A.~F\"oldes, and P.~R\'ev\'esz,
+\emph{Strong limit theorems for anisotropic random walks on $\mathbb{Z}^2$},
+Period. Math. Hungar. \textbf{67} (2013), 71--94,
+\href{https://doi.org/10.1007/s10998-013-7408-9}{doi:10.1007/s10998-013-7408-9}.
+
+\bibitem{strassen}
+V.~Strassen,
+\emph{An invariance principle for the law of the iterated logarithm},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{3} (1964), 211--226,
+\href{https://doi.org/10.1007/BF00534910}{doi:10.1007/BF00534910}.
+
+\bibitem{columns}
+E.~Cs\'aki, M.~Cs\"org\H{o}, A.~F\"oldes, and P.~R\'ev\'esz,
+\emph{Two-dimensional anisotropic random walks: fixed versus random column configurations for transport phenomena},
+arXiv:1709.10292v2, 2018.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
